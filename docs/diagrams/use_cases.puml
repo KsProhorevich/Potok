@@ -1,0 +1,37 @@
+@startuml
+title Обзор вариантов использования «Поток»
+left to right direction
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+actor "Гость" as guest
+actor "Наблюдатель" as observer
+actor "Аналитик" as analyst
+actor "Администратор" as admin
+actor "Внешняя система" as external
+
+observer <|-- analyst
+analyst <|-- admin
+
+rectangle "Поток" {
+  usecase "Войти и работать\nс сессией" as access
+  usecase "Управлять\nсправочниками" as catalog
+  usecase "Принять события" as ingest
+  usecase "Проанализировать\nи показать отклонения" as analyze
+}
+
+guest --> access
+observer --> analyze
+analyst --> catalog
+analyst --> ingest
+admin --> catalog
+external --> ingest
+
+note right of access
+  Подробные диаграммы:
+  use_cases_access.puml
+  use_cases_catalog.puml
+  use_cases_events.puml
+  use_cases_analytics.puml
+end note
+@enduml

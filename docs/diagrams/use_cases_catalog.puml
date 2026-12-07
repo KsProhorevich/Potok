@@ -1,0 +1,41 @@
+@startuml
+title Процессы, источники и показатели
+left to right direction
+skinparam shadowing false
+
+actor "Наблюдатель" as observer
+actor "Аналитик" as analyst
+actor "Администратор" as admin
+
+observer <|-- analyst
+analyst <|-- admin
+
+rectangle "Поток" {
+  usecase "Просмотреть процессы\nUC-09" as UC09
+  usecase "Создать процесс\nUC-10" as UC10
+  usecase "Просмотреть источники\nUC-13" as UC13
+  usecase "Создать источник\nUC-14" as UC14
+  usecase "Отправить тестовое\nсобытие UC-16" as UC16
+  usecase "Просмотреть показатель\nUC-17" as UC17
+  usecase "Изменить параметры\nпоказателя UC-19" as UC19
+  usecase "Настроить анализ\nUC-20" as UC20
+  usecase "Управлять генератором\nUC-32" as UC32
+}
+
+observer --> UC09
+observer --> UC13
+observer --> UC17
+admin --> UC10
+admin --> UC14
+analyst --> UC16
+analyst --> UC19
+analyst --> UC20
+analyst --> UC32
+
+UC09 ..> UC17 : <<include>>
+
+note bottom of UC16
+  Тестовая отправка включает приём события.
+  Сам приём показан на диаграмме событий.
+end note
+@enduml

@@ -1,0 +1,44 @@
+@startuml
+title Анализ и визуальная аналитика
+left to right direction
+skinparam shadowing false
+
+actor "Наблюдатель" as observer
+actor "Аналитик" as analyst
+actor "Администратор" as admin
+
+observer <|-- analyst
+analyst <|-- admin
+
+rectangle "Поток" {
+  usecase "Запустить анализ\nвручную UC-26" as UC26
+  usecase "Обнаружить отклонения" as detect
+  usecase "Сохранить результат" as save
+  usecase "Просмотреть панель\nUC-30" as UC30
+  usecase "Сравнить показатели\nUC-31" as UC31
+  usecase "Просмотреть отклонения\nUC-27" as UC27
+  usecase "Открыть карточку\nUC-28" as UC28
+  usecase "Изменить статус\nUC-29" as UC29
+  usecase "Просмотреть состояние\nсервиса UC-37" as UC37
+}
+
+observer --> UC30
+observer --> UC27
+observer --> UC28
+analyst --> UC26
+analyst --> UC29
+
+UC26 ..> detect : <<include>>
+detect ..> save : <<include>>
+UC30 ..> UC31 : <<include>>
+UC30 ..> UC37 : <<include>>
+UC27 ..> UC28 : <<extend>>
+
+note right of detect
+  Один показатель за вызов.
+  Набор AUTO включает порог,
+  скользящее среднее, медиану и MAD,
+  резкое изменение и одномерный
+  Isolation Forest.
+end note
+@enduml

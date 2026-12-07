@@ -1,0 +1,78 @@
+# --- Secrets (никогда не коммитьте) ---
+.env
+.env.*
+!.env.example
+!server/.env.example
+server/.env
+client/.env
+
+# --- Node / React (client) ---
+client/node_modules/
+client/build/
+client/coverage/
+client/.eslintcache
+client/npm-debug.log*
+client/yarn-debug.log*
+client/yarn-error.log*
+
+# --- Java / Maven (server) ---
+server/target/
+# Загруженные обложки/файлы с сайта — не коммитить (бинарники, персональные данные)
+server/uploads/
+data/backend-uploads/
+server/.classpath
+server/.project
+server/.settings/
+
+# --- IDE ---
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+*.swp
+*.swo
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# --- Logs & temp ---
+*.log
+*.tmp
+*.temp
+hs_err_pid*.log
+
+# --- Docker (локальные оверлеи, если появятся) ---
+docker-compose.override.yml
+backups/
+
+# --- Python ---
+ai-service/.venv/
+ai-service/**/__pycache__/
+.pytest_cache/
+
+# --- Additional generated files ---
+node_modules/
+**/node_modules/
+**/.cache/
+**/target/
+**/build/
+**/dist/
+**/coverage/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Demo video intermediate files ---
+demo-video/raw/
+demo-video/node_modules/
+demo-video/tech-started.txt
+
+# --- Local databases and backups ---
+*.db
+*.sqlite
+*.sqlite3

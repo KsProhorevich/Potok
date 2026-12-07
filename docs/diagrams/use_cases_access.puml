@@ -1,0 +1,37 @@
+@startuml
+title Управление доступом
+left to right direction
+skinparam shadowing false
+
+actor "Гость" as guest
+actor "Наблюдатель" as observer
+actor "Аналитик" as analyst
+actor "Администратор" as admin
+
+observer <|-- analyst
+analyst <|-- admin
+
+rectangle "Поток" {
+  usecase "Зарегистрироваться\nUC-01" as UC01
+  usecase "Войти\nUC-02" as UC02
+  usecase "Выйти\nUC-03" as UC03
+  usecase "Обновить токен\nUC-04" as UC04
+  usecase "Просмотреть пользователей\nUC-06" as UC06
+  usecase "Назначить роль\nUC-07" as UC07
+  usecase "Просмотреть журнал\nдействий UC-36" as UC36
+}
+
+guest --> UC01
+guest --> UC02
+observer --> UC03
+observer --> UC04
+admin --> UC06
+admin --> UC07
+admin --> UC36
+
+note bottom of UC04
+  Вход сразу выдаёт оба токена.
+  Обновление вызывается позже,
+  когда токен доступа отклонён.
+end note
+@enduml

@@ -1,0 +1,50 @@
+@startuml
+title Приём и обработка событий
+left to right direction
+skinparam shadowing false
+
+actor "Аналитик" as analyst
+actor "Администратор" as admin
+actor "Внешняя система" as external
+actor "Наблюдатель" as observer
+
+observer <|-- analyst
+analyst <|-- admin
+
+rectangle "Поток" {
+  usecase "Принять одиночное\nсобытие UC-21" as UC21
+  usecase "Принять пакет\nUC-22" as UC22
+  usecase "Проверить событие" as check
+  usecase "Отклонить повтор" as duplicate
+  usecase "Сохранить событие\nи минутный агрегат" as store
+  usecase "Поставить анализ\nUC-24" as UC24
+  usecase "Повторить анализ\nUC-25" as UC25
+  usecase "Просмотреть поток\nсобытий UC-23" as UC23
+}
+
+external --> UC21
+external --> UC22
+analyst --> UC21
+analyst --> UC22
+observer --> UC23
+
+UC21 ..> check : <<include>>
+UC22 ..> check : <<include>>
+UC21 ..> store : <<include>>
+UC22 ..> store : <<include>>
+check ..> duplicate : <<extend>>
+store ..> UC24 : <<extend>>
+UC25 ..> UC24 : <<include>>
+
+note bottom of UC25
+  Повтор выполняет сервер каждые 20 секунд.
+  Внешнего актора у этого сценария нет.
+end note
+note bottom of duplicate
+  Срабатывает, если пара источника
+  и внешнего идентификатора уже есть.
+end note
+note bottom of UC24
+  Задание создаётся только для нового события.
+end note
+@enduml
